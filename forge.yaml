@@ -22,7 +22,9 @@ build:
     engine: forge://generic-builder
     spec:
       command: sh
-      args: ["hack/sync.sh", ".."]
+      args:
+        - hack/sync.sh
+        - ..
 
 test:
   - name: lint-license
@@ -32,4 +34,5 @@ test:
     runner: forge://generic-test-runner
     spec:
       command: sh
-      args: ["hack/validate.sh"]
+      args:
+        - hack/validate.sh
