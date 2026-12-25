@@ -19,14 +19,17 @@ artifactStorePath: .forge/artifact-store.yaml
 build:
   - name: sync
     src: ./workspace
-    engine: go://generic-builder
+    engine: forge://generic-builder
     spec:
       command: sh
       args: ["hack/sync.sh", ".."]
 
 test:
+  - name: lint-license
+    runner: forge://license-lint
+
   - name: validate
-    runner: go://generic-test-runner
+    runner: forge://generic-test-runner
     spec:
       command: sh
       args: ["hack/validate.sh"]
